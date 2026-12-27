@@ -8,6 +8,23 @@
   },
   "books": [
     {
+      "id": "on-marriage",
+      "title": "On Marriage",
+      "subtitle": "Learning the Art of Living Together",
+      "description": "For every career we study, consult people and prepare for years. For marriage, the most important career of our life, we do not read a single book.\nThis book is about that missing subject. It begins with Kamran and Nadia of Abbottabad, whose families spent eight months on the clothes, the menu and the guest list, and forgot to ask whether the two of them knew how to live with another person. We follow them from the sixth day of their marriage until they sit down to advise their own daughter.\nOn the way there are other couples, all of them invented and all of them familiar: a girl who brings nine questions to her rishta meeting, a husband who comes home from Sharjah for forty days a year, a mother-in-law who is hurt by a rice cooker. Their stories open up the real questions of a Pakistani marriage. How do we choose? How do we quarrel, and how do we stop? What do we owe to our parents, and what to each other? What happens when a job is lost, or a child, or trust?\nI have taken help from Aristotle, al-Ghazali, Hobbes and Iqbal, and from modern psychology, and I have tried to say it all in the language we speak at home. Every chapter ends with some homework. At the end there is a twelve-week course for couples.\nRead it before you marry, if you can. If you are already married, read it together.",
+      "author": "Adil Seemab",
+      "language": "English",
+      "kind": "Nonfiction",
+      "year": "2026",
+      "buy": "",
+      "file": "books/on-marriage/on-marriage-my663fxc.pdf",
+      "size": "557 KB",
+      "cover": "books/on-marriage/cover-my663fxc.jpg",
+      "tone": "#1c3a33",
+      "sample": false,
+      "featured": false
+    },
+    {
       "id": "ay-ishq-novel",
       "title": "اے عشق جنوں پیشہ",
       "subtitle": "",
