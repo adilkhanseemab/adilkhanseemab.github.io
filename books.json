@@ -1,0 +1,62 @@
+{
+  "site": {
+    "name": "Adil Seemab",
+    "nameUrdu": "عادل سیماب",
+    "tagline": "Books in English and Urdu, free to open and read here.",
+    "about": "ڈاکٹر عادل سیماب ہزارہ یونیورسٹی کے شعبۂ سیاسیات و بین الاقوامی تعلقات کے چیئرپرسن کے طور پر خدمات سر انجام دے رہے ہیں۔ وہ شاعر، محقق اور ناول نگار کے طور پر اپنی پہچان رکھتے ہیں۔  اُن کی نثری نظموں کا مجموعہ ”صدائے دروں“ کے عنوان سے داستان پبلشر سے شائع ہو چکا ہے۔ انکے دو انگریزی زبان اور دو اردو زبان میں ناول شائع ہو چکے ہیں۔ انکی تخلیقات 'سخن کدہ' اور 'ہم سب'  پر گاہے گاہے چھپتی رہتی ہیں۔",
+    "email": "adilseemab@gmail.com"
+  },
+  "books": [
+    {
+      "id": "ay-ishq-novel",
+      "title": "اے عشق جنوں پیشہ",
+      "subtitle": "",
+      "description": "زمین، عورت اور اختیار کی یہ کہانی راولپنڈی کی ایک کھڑکی سے شروع ہو کر گلیات کے دامن میں ایک پہاڑی گاؤں تک پھیلی ہوئی ہے، جہاں محبت اور مزاحمت ایک ہی راستے کے دو نام بن جاتے ہیں۔",
+      "author": "Adil Seemab",
+      "language": "Urdu",
+      "kind": "",
+      "year": "2026",
+      "buy": "",
+      "file": "books/ay-ishq-novel/ay-ishq-novel-my5vezre.pdf",
+      "size": "8.2 MB",
+      "cover": "books/ay-ishq-novel/cover-my5vezre.jpg",
+      "tone": "#16202f",
+      "sample": false,
+      "featured": false
+    },
+    {
+      "id": "dairay-novel",
+      "title": "دائرے",
+      "subtitle": "",
+      "description": "وہ قارئین جو روایت سے ہٹ کر انسانی نفسیات، سماجیات اور فلسفے میں دلچسپی رکھتے ہیں، ایک بار یہ ناول ضرور پڑھیں۔ دامنِ کوہ، اسلام آباد، سے یونان کے شہر ایتھنز تک پھیلی یہ کہانی اِس انداز میں بُنی   گئی ہے کہ آپ کے لیے فکر کے نئے دروازے کھولے گی۔",
+      "author": "Adil Seemab",
+      "language": "Urdu",
+      "kind": "",
+      "year": "2026",
+      "buy": "",
+      "file": "books/dairay-novel/dairay-novel-my5v8bqk.pdf",
+      "size": "8.3 MB",
+      "cover": "books/dairay-novel/cover-my5v8bqk.jpg",
+      "tone": "#13193a",
+      "sample": false,
+      "featured": false
+    },
+    {
+      "id": "harmony",
+      "title": "Harmony",
+      "subtitle": "Programmed for Love, Broken by Men",
+      "description": "I did not write Harmony to shock you. I wrote it because I had no other way to mourn.\nIn a region where desire is policed, where bodies are public property and love is regulated by dogma, what happens when a man, tender and damaged and disillusioned, refuses all of it?\nI gave Aklash a robot not because I wanted to imagine the future, but because the present is already dehumanised. I made her programmable because so many women are already treated as if they were. I destroyed her not because she was dangerous, but because she was too peaceful to survive.\nIn the cultural consciousness of Pakistan and Afghanistan, a woman must either serve or suffer. Harmony did neither, and so they tore her apart.\nI do not celebrate Aklash’s journey. I mourn what made it necessary.\nAnd I ask you, humbly: if a man must fall in love with a machine before he can feel safe, what have we done to our women?\nAdil Seemab",
+      "author": "Adil Seemab",
+      "language": "English",
+      "kind": "Novel",
+      "year": "2025",
+      "buy": "",
+      "file": "books/harmony/harmony-my5ukkq6.pdf",
+      "size": "396 KB",
+      "cover": "books/harmony/cover-my5ukkq6.jpg",
+      "tone": "#efe9e1",
+      "sample": false,
+      "featured": true
+    }
+  ]
+}

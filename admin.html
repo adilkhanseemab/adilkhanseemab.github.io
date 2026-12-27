@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Manage my books</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="wrap admin">
+  <p><a href="./">See the public website</a></p>
+  <h1>Manage my books</h1>
+  <p class="banner" id="practice" hidden>You are working on your own computer. Books you add now are saved in the website folder and are not on the internet yet.</p>
+
+  <form id="signin" class="panel" hidden>
+    <h2>Sign in</h2>
+    <div class="two" id="repoFields">
+      <div class="field"><label for="owner">GitHub username</label><input id="owner" autocomplete="off" required></div>
+      <div class="field"><label for="repo">Repository name</label><input id="repo" autocomplete="off" required></div>
+    </div>
+    <div class="field">
+      <label for="token">GitHub access key</label>
+      <span class="hint">The key you made in step 3 of the guide. It starts with github_pat_</span>
+      <input id="token" type="password" autocomplete="current-password" required>
+    </div>
+    <label class="check"><input type="checkbox" id="remember"> Remember me on this computer (only if nobody else uses it)</label>
+    <button class="btn main" type="submit">Sign in</button>
+    <p class="status" id="signinStatus" role="status"></p>
+  </form>
+
+  <div id="desk" hidden>
+    <form id="bookForm" class="panel" novalidate>
+      <h2 id="formTitle">Add a book</h2>
+      <div class="field"><label for="title">Title</label><input id="title" dir="auto" maxlength="200"></div>
+      <div class="field"><label for="subtitle">Subtitle (optional)</label><input id="subtitle" dir="auto" maxlength="250"></div>
+      <div class="field"><label for="file">Book file</label>
+        <span class="hint" id="fileHint">PDF or EPUB, up to 25 MB. Anyone will be able to open and download it. Leave empty to show the book without a file.</span>
+        <input id="file" type="file" accept=".pdf,.epub"></div>
+      <label class="check"><input type="checkbox" id="sample"> This file is only a sample, not the whole book</label>
+      <div class="field"><label for="cover">Front cover</label>
+        <span class="hint">A JPG or PNG picture. It is resized for you.</span>
+        <input id="cover" type="file" accept="image/*"><img id="coverPreview" class="preview" alt="Chosen cover" hidden></div>
+      <div class="field"><label for="description">Description</label><textarea id="description" dir="auto" maxlength="6000"></textarea></div>
+      <div class="two">
+        <div class="field"><label for="author">Author name on this book</label><input id="author" dir="auto" maxlength="120"></div>
+        <div class="field"><label for="language">Language</label><input id="language" list="langs" maxlength="40"><datalist id="langs"><option>English</option><option>Urdu</option></datalist></div>
+        <div class="field"><label for="kind">Type</label><input id="kind" list="kinds" maxlength="60"><datalist id="kinds"><option>Novel</option><option>Academic book</option><option>Poetry</option><option>Short stories</option></datalist></div>
+        <div class="field"><label for="year">Year</label><input id="year" inputmode="numeric" maxlength="4"></div>
+      </div>
+      <div class="field"><label for="buy">Link to buy it (optional)</label><input id="buy" type="url" placeholder="https://"></div>
+      <div class="field" id="idField"><label for="bookId">Web address name</label>
+        <span class="hint">English letters, numbers and hyphens. It becomes the end of the book's link and cannot be changed later.</span>
+        <input id="bookId" maxlength="60" autocapitalize="none" spellcheck="false"></div>
+      <label class="check"><input type="checkbox" id="featured"> Show this book first, at the top of the home page</label>
+      <div class="actions">
+        <button class="btn main" id="publish" type="submit">Publish this book</button>
+        <button class="btn" id="cancel" type="button" hidden>Cancel</button>
+      </div>
+    </form>
+    <div aria-live="polite"><progress id="bar" max="100" value="0" hidden></progress><p class="status" id="status"></p></div>
+
+    <section class="panel"><h2>Books on the website</h2><ul class="list" id="list"></ul></section>
+
+    <form id="siteForm" class="panel" novalidate>
+      <h2>Website details</h2>
+      <div class="two">
+        <div class="field"><label for="sName">Website name</label><input id="sName" maxlength="100"></div>
+        <div class="field"><label for="sNameUrdu">Name in Urdu (optional)</label><input id="sNameUrdu" dir="rtl" maxlength="100"></div>
+      </div>
+      <div class="field"><label for="sTagline">Short line about the site</label><input id="sTagline" dir="auto" maxlength="250"></div>
+      <div class="field"><label for="sAbout">About the author (optional)</label><textarea id="sAbout" dir="auto" maxlength="6000"></textarea></div>
+      <div class="field"><label for="sEmail">Contact email (optional)</label><span class="hint">Everyone who visits will be able to see it.</span><input id="sEmail" type="email"></div>
+      <button class="btn main" type="submit">Save website details</button>
+      <p class="status" id="siteStatus" role="status"></p>
+    </form>
+    <p id="signoutRow"><button class="btn" id="signout" type="button">Sign out</button></p>
+  </div>
+</main>
+<script src="assets/app.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
