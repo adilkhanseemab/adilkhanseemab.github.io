@@ -149,7 +149,9 @@
           el("h1", {}, site.name), el("p", {}, site.tagline), el("p", {}, "The first book will appear here soon."))));
       }
       if (site.about) parts.push(el("section", { class: "about wrap", id: "about" },
-        el("h2", {}, "About the author"), el("p", textAttrs(site.about, "body"), site.about)));
+        el("h2", {}, "About the author"),
+        // Each paragraph takes its own direction and font, so English and Urdu can stand together.
+        site.about.trim().split(/\n\s*\n/).map((t) => el("p", textAttrs(t, "body"), t))));
       main.replaceChildren(...parts);
       if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     })
