@@ -106,6 +106,18 @@
     return el("section", { class: "shelf wrap", id: "books" }, el("div", { class: "shelf-head" }, el("h2", {}, title), filters), list);
   }
 
+  // English stands on the left and Urdu on the right. A blank line starts a new paragraph.
+  function about(text) {
+    const paras = text.trim().split(/\n\s*\n/);
+    const side = (urdu, title) => {
+      const mine = paras.filter((t) => isUrdu(t) === urdu);
+      return mine.length > 0 && el("div", textAttrs(mine[0], "side"),
+        el("h2", {}, title), mine.map((t) => el("p", {}, t)));
+    };
+    return el("section", { class: "about", id: "about" }, el("div", { class: "wrap sides" },
+      side(false, "About the author"), side(true, "تعارفِ مصنف")));
+  }
+
   function frame(site) {
     document.getElementById("top").replaceChildren(el("div", { class: "top wrap" },
       el("a", { class: "brand", href: "./" }, site.name),
@@ -148,10 +160,7 @@
         parts.push(el("section", { class: "empty", id: "books" }, el("div", { class: "wrap" },
           el("h1", {}, site.name), el("p", {}, site.tagline), el("p", {}, "The first book will appear here soon."))));
       }
-      if (site.about) parts.push(el("section", { class: "about wrap", id: "about" },
-        el("h2", {}, "About the author"),
-        // Each paragraph takes its own direction and font, so English and Urdu can stand together.
-        site.about.trim().split(/\n\s*\n/).map((t) => el("p", textAttrs(t, "body"), t))));
+      if (site.about) parts.push(about(site.about));
       main.replaceChildren(...parts);
       if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     })
