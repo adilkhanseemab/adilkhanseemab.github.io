@@ -8,6 +8,23 @@
   },
   "books": [
     {
+      "id": "whirlpool",
+      "title": "Whirlpool",
+      "subtitle": "",
+      "description": "On a hill above Islamabad, a boy who sells green tea meets a woman who tells stories about Athens. He writes her questions in his dead father's account book, as debts to be paid. But she has not climbed the hill by chance, and somebody is listening from the wall. A novel about truth and comfort, fathers and sons, and what a crowd becomes when one child asks each man his name.",
+      "author": "Adil Seemab",
+      "language": "English",
+      "kind": "Novel",
+      "year": "2023",
+      "buy": "",
+      "file": "books/whirlpool/whirlpool-mybvnv7i.pdf",
+      "size": "1.4 MB",
+      "cover": "books/whirlpool/cover-mybvnv7i.jpg",
+      "tone": "#1b3448",
+      "sample": false,
+      "featured": false
+    },
+    {
       "id": "on-marriage",
       "title": "On Marriage",
       "subtitle": "Learning the Art of Living Together",
