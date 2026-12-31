@@ -1,6 +1,7 @@
-/* Public pages: the home page and one page per book. Everything shown comes from books.json. */
+/* Public pages: the home page and one page per book. The books and the author's note come from books.json. */
 (function () {
   "use strict";
+  const OFFICIAL = "Dr. Adil Khan";
 
   // Small element builder. Text is always inserted as text, never as HTML.
   function el(tag, attrs, ...kids) {
@@ -49,12 +50,13 @@
     const heading = el(isPage ? "h1" : "h2", textAttrs(book.title, urdu ? "big" : ""), book.title);
     const words = (book.description || "").trim();
     const short = !isPage && words.length > 320 ? words.slice(0, 300).replace(/\s+\S*$/, "") + "…" : words;
-    const readLabel = book.sample ? "Read a sample" : "Read the book";
+    const place = (() => { try { return +localStorage.getItem("reading:" + book.id) || 0; } catch (e) { return 0; } })();
+    const readLabel = place > 1 ? "Continue from page " + place : book.sample ? "Read a sample online" : "Read online";
     const acts = el("div", { class: "actions" });
     if (book.file) {
       const epub = /\.epub$/i.test(book.file);
-      if (!epub) acts.append(el("a", { class: "btn main", href: book.file, target: "_blank", rel: "noopener" }, readLabel));
-      if (isPage || epub) acts.append(el("a", { class: "btn" + (epub ? " main" : ""), href: book.file, download: book.id + (epub ? ".epub" : ".pdf") },
+      if (!epub) acts.append(el("a", { class: "btn main", href: "read.html?book=" + encodeURIComponent(book.id) }, readLabel));
+      acts.append(el("a", { class: "btn" + (epub ? " main" : ""), href: book.file, download: book.id + (epub ? ".epub" : ".pdf") },
         (book.sample ? "Download the sample" : "Download") + (book.size ? " (" + book.size + ")" : "")));
     }
     if (webLink(book.buy)) acts.append(el("a", { class: "btn", href: book.buy, target: "_blank", rel: "noopener" }, "Buy a copy"));
@@ -120,14 +122,14 @@
 
   function frame(site) {
     document.getElementById("top").replaceChildren(el("div", { class: "top wrap" },
-      el("a", { class: "brand", href: "./" }, site.name),
+      el("a", { class: "brand", href: "./" }, OFFICIAL, el("span", {}, "writing as " + site.name)),
       el("nav", { "aria-label": "Main" },
         el("a", { href: "./#books" }, "Books"),
+        el("a", { class: "tab", href: "research.html", "aria-current": /research\.html$/.test(location.pathname) ? "page" : null }, "Research Articles"),
         site.about && el("a", { href: "./#about" }, "About"),
-        site.email && el("a", { href: "mailto:" + site.email }, "Contact")),
-      site.nameUrdu && el("span", { class: "brand-ur ur", lang: "ur", dir: "rtl" }, site.nameUrdu)));
+        site.email && el("a", { href: "mailto:" + site.email }, "Contact"))));
     document.getElementById("foot").replaceChildren(el("div", { class: "foot wrap" },
-      el("span", {}, "© " + new Date().getFullYear() + " " + site.name + ". All rights reserved."),
+      el("span", {}, "© " + new Date().getFullYear() + " " + OFFICIAL + " (" + site.name + "). All rights reserved."),
       el("a", { href: "admin.html" }, "Author sign in")));
   }
 
@@ -140,6 +142,7 @@
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(({ site, books }) => {
       frame(site);
+      if (kind === "plain") return;
       if (kind === "book") {
         const book = books.find((b) => b.id === document.body.dataset.id);
         if (!book) {
@@ -152,18 +155,17 @@
         main.replaceChildren(room(book, true), ...(others.length ? [shelf(others, "More books")] : []));
         return;
       }
-      document.title = site.name + ", books";
       const parts = [];
       if (books.length) {
         parts.push(room(books.find((b) => b.featured) || books[0], false), shelf(books, "Books"));
       } else {
         parts.push(el("section", { class: "empty", id: "books" }, el("div", { class: "wrap" },
-          el("h1", {}, site.name), el("p", {}, site.tagline), el("p", {}, "The first book will appear here soon."))));
+          el("h2", {}, site.name), el("p", {}, site.tagline), el("p", {}, "The first book will appear here soon."))));
       }
-      if (site.about) parts.push(about(site.about));
       main.replaceChildren(...parts);
+      if (site.about) document.getElementById("bio").replaceChildren(about(site.about));
       if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     })
-    .catch(() => main.replaceChildren(el("p", { class: "wrap note" },
+    .catch(() => kind !== "plain" && main.replaceChildren(el("p", { class: "wrap note" },
       "The books could not be loaded. Please check your connection and refresh the page.")));
 })();
