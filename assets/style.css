@@ -120,6 +120,7 @@ h1, h2, h3 { font-family: var(--title); font-weight: 600; line-height: 1.08; tex
 .study { border-top: 1px solid var(--line); }
 .study h2, .career h2 { font-size: 2.3rem; margin-bottom: 1.5rem; }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 3rem clamp(3rem, 8vw, 7rem); }
+.career .next { margin: 3rem 0 .5rem; }
 .cols h3 { font-size: 1.5rem; }
 .themes, .latest, .path, .papers { list-style: none; margin: 0; padding: 0; }
 .themes li, .latest li { padding-block: 1rem; border-bottom: 1px solid var(--line); }
