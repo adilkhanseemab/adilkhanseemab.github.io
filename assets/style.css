@@ -98,9 +98,9 @@ h1, h2, h3 { font-family: var(--title); font-weight: 600; line-height: 1.08; tex
 
 /* home: one person, two names */
 .names { display: grid; grid-template-columns: 1fr clamp(250px, 23vw, 340px) 1fr; }
-/* the portrait stands on the line where the two halves meet */
-.face { position: relative; z-index: 1; display: grid; align-items: center; background: linear-gradient(90deg, #eef1f4 50%, var(--ink) 50%); padding-block: 3rem; }
-.face img { width: 100%; height: auto; border-radius: 4px; box-shadow: 0 24px 50px -20px rgb(0 0 0 / .55); }
+/* the two halves melt into each other behind the portrait, whose own edges are transparent */
+.face { position: relative; z-index: 1; display: grid; align-items: center; background: linear-gradient(90deg, #eef1f4 6%, #ccd0d5 30%, #838991 50%, #39414d 70%, var(--ink) 94%); padding-block: 1.5rem; }
+.face img { width: 130%; max-width: none; height: auto; margin-inline: -15%; pointer-events: none; }
 .half { display: grid; align-content: start; padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 3.6vw, 4rem); }
 .half > div { max-width: 31rem; }
 .half p { margin-top: 1.1rem; }
@@ -118,11 +118,11 @@ h1, h2, h3 { font-family: var(--title); font-weight: 600; line-height: 1.08; tex
 }
 @media (max-width: 999px) {
   .names { grid-template-columns: 1fr 1fr; }
-  .face { grid-column: 1 / -1; order: -1; justify-items: center; padding-block: 2.5rem 0; }
-  .face img { width: 230px; }
+  .face { grid-column: 1 / -1; order: -1; justify-items: center; padding-block: 1.5rem 0; background: linear-gradient(90deg, #eef1f4 30%, #ccd0d5 40%, #838991 50%, #39414d 60%, var(--ink) 70%); }
+  .face img { width: 320px; margin-inline: 0; }
   .half { padding-block: 2.5rem 3rem; }
 }
-@media (max-width: 760px) { .face { background: #eef1f4; } .names { grid-template-columns: 1fr; } .scholar > div { justify-self: start; } }
+@media (max-width: 760px) { .face { background: linear-gradient(#eef1f400 66%, #eef1f4 97%), linear-gradient(90deg, #eef1f4 12%, #ccd0d5 32%, #838991 50%, #39414d 68%, var(--ink) 88%) 0 0 / 100% 98% no-repeat #eef1f4; } .names { grid-template-columns: 1fr; } .scholar > div { justify-self: start; } }
 
 /* home: research and career */
 .study, .career { padding-block: clamp(3rem, 7vw, 5rem); }
