@@ -133,7 +133,9 @@
 
   function frame(site) {
     document.getElementById("top").replaceChildren(el("div", { class: "top wrap" },
-      el("a", { class: "brand", href: "./" }, OFFICIAL, el("span", {}, "writing as " + site.name)),
+      el("a", { class: "brand", href: "./" },
+        el("img", { src: "assets/adil-khan-head.webp", alt: "", width: 314, height: 400 }),
+        el("div", {}, OFFICIAL, el("span", {}, "writing as " + site.name))),
       el("nav", { "aria-label": "Main" },
         el("a", { href: "./#books" }, "Books"),
         el("a", { class: "tab", href: "research.html", "aria-current": /research\.html$/.test(location.pathname) ? "page" : null }, "Research Articles"),
