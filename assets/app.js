@@ -120,6 +120,17 @@
       side(false, "About the author"), side(true, "تعارفِ مصنف")));
   }
 
+  // Phone numbers are kept in one line, separated by commas.
+  const phones = (site) => (site.phone || "").split(",").map((p) => p.trim()).filter(Boolean);
+  const emails = (site) => [site.workEmail, site.email].filter(Boolean);
+  const hasContact = (site) => emails(site).length + phones(site).length > 0;
+  function contact(site) {
+    const group = (title, links) => links.length > 0 && el("div", {}, el("h3", {}, title), el("ul", {}, links.map((a) => el("li", {}, a))));
+    return el("div", { class: "wrap" }, el("h2", {}, "Contact"), el("div", { class: "cols" },
+      group("Email", emails(site).map((m) => el("a", { href: "mailto:" + m }, m))),
+      group("Phone", phones(site).map((p) => el("a", { href: "tel:" + p.replace(/[^+\d]/g, "") }, p.replace(/^\+92(\d{3})(\d{7})$/, "+92 $1 $2"))))));
+  }
+
   function frame(site) {
     document.getElementById("top").replaceChildren(el("div", { class: "top wrap" },
       el("a", { class: "brand", href: "./" }, OFFICIAL, el("span", {}, "writing as " + site.name)),
@@ -127,7 +138,7 @@
         el("a", { href: "./#books" }, "Books"),
         el("a", { class: "tab", href: "research.html", "aria-current": /research\.html$/.test(location.pathname) ? "page" : null }, "Research Articles"),
         site.about && el("a", { href: "./#about" }, "About"),
-        site.email && el("a", { href: "mailto:" + site.email }, "Contact"))));
+        hasContact(site) && el("a", { href: "./#contact" }, "Contact"))));
     document.getElementById("foot").replaceChildren(el("div", { class: "foot wrap" },
       el("span", {}, "© " + new Date().getFullYear() + " " + OFFICIAL + " (" + site.name + "). All rights reserved."),
       el("a", { href: "admin.html" }, "Author sign in")));
@@ -164,6 +175,11 @@
       }
       main.replaceChildren(...parts);
       if (site.about) document.getElementById("bio").replaceChildren(about(site.about));
+      if (hasContact(site)) {
+        const box = document.getElementById("contact");
+        box.replaceChildren(contact(site));
+        box.hidden = false;
+      }
       if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     })
     .catch(() => kind !== "plain" && main.replaceChildren(el("p", { class: "wrap note" },

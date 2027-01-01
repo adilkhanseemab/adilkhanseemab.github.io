@@ -174,7 +174,7 @@ ${b.cover ? `<meta property="og:image" content="${esc(home + b.cover)}">\n` : ""
     )) : [el("li", {}, "No books yet. Add your first one above.")]));
   }
   function showSite() {
-    for (const [id, k] of [["sName", "name"], ["sNameUrdu", "nameUrdu"], ["sTagline", "tagline"], ["sAbout", "about"], ["sEmail", "email"]]) $(id).value = data.site[k] || "";
+    for (const [id, k] of [["sName", "name"], ["sNameUrdu", "nameUrdu"], ["sTagline", "tagline"], ["sAbout", "about"], ["sEmail", "email"], ["sWorkEmail", "workEmail"], ["sPhone", "phone"]]) $(id).value = data.site[k] || "";
   }
   const FIELDS = ["title", "subtitle", "description", "author", "language", "kind", "year", "buy"];
 
@@ -287,10 +287,13 @@ ${b.cover ? `<meta property="og:image" content="${esc(home + b.cover)}">\n` : ""
   $("siteForm").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     if (busy) return;
-    const name = $("sName").value.trim(), email = $("sEmail").value.trim();
+    const name = $("sName").value.trim(), email = $("sEmail").value.trim(), workEmail = $("sWorkEmail").value.trim(), phone = $("sPhone").value.trim();
     if (!name) { say("Please type a website name.", "bad", "siteStatus"); return $("sName").focus(); }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("Please check the email address.", "bad", "siteStatus"); return $("sEmail").focus(); }
-    const next = { name, nameUrdu: $("sNameUrdu").value.trim(), tagline: $("sTagline").value.trim(), about: $("sAbout").value.trim(), email };
+    for (const [id, v] of [["sWorkEmail", workEmail], ["sEmail", email]]) {
+      if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say("Please check the email address.", "bad", "siteStatus"); return $(id).focus(); }
+    }
+    if (/[^\d\s,+()-]/.test(phone)) { say("Please use only digits, spaces and + in phone numbers.", "bad", "siteStatus"); return $("sPhone").focus(); }
+    const next = { name, nameUrdu: $("sNameUrdu").value.trim(), tagline: $("sTagline").value.trim(), about: $("sAbout").value.trim(), email, workEmail, phone };
     setBusy(true); say("Saving.", "", "siteStatus");
     try {
       await save("Update website details", [], (d) => { d.site = next; });
